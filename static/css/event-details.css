@@ -1,0 +1,291 @@
+/* static/css/event-details.css */
+/* Event Details page-specific styles only.
+   Navbar, footer, buttons, container, typography, fade-in animation,
+   and hamburger/responsive nav rules are inherited from global.css. */
+
+/* ============ BANNER ============ */
+.event-detail__banner {
+  padding: 70px 0 50px;
+  position: relative;
+  background: linear-gradient(135deg, #2563EB, #1E40AF);
+}
+
+.event-detail__banner--image {
+  background-size: cover;
+  background-position: center;
+}
+
+.event-detail__banner-inner {
+  color: #fff;
+}
+
+.event-detail__badge {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  color: var(--text-dark) !important;
+  margin-bottom: 16px;
+}
+
+.event-detail__title {
+  font-size: 2.4rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.event-detail__tagline {
+  font-size: 1rem;
+  opacity: 0.92;
+  max-width: 600px;
+}
+
+/* ============ CONTENT LAYOUT ============ */
+.event-detail__content {
+  padding: 30px 0 90px;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 26px;
+}
+
+.breadcrumb a {
+  color: var(--primary);
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.breadcrumb a:hover {
+  color: var(--primary-dark);
+}
+
+.breadcrumb__current {
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.event-detail__grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 36px;
+  align-items: start;
+}
+
+/* ============ META CARDS ============ */
+.event-detail__meta-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.meta-card {
+  background-color: var(--card);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  padding: 18px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  transition: var(--transition);
+}
+
+.meta-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+
+.meta-card__icon {
+  font-size: 1.5rem;
+}
+
+.meta-card__label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.meta-card__value {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+/* ============ CONTENT SECTIONS ============ */
+.event-detail__section {
+  margin-bottom: 40px;
+}
+
+.event-detail__section h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 18px;
+}
+
+.event-detail__desc {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+/* Organizer */
+.organizer-card {
+  background-color: var(--card);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.organizer-card__avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.organizer-card__name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 2px;
+}
+
+.organizer-card__meta {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Agenda */
+.agenda-list {
+  background-color: var(--card);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.agenda-item {
+  display: flex;
+  gap: 20px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #F1F5F9;
+  transition: var(--transition);
+}
+
+.agenda-item:last-child {
+  border-bottom: none;
+}
+
+.agenda-item:hover {
+  background-color: #F8FAFC;
+}
+
+.agenda-item__time {
+  flex-shrink: 0;
+  width: 90px;
+  font-weight: 600;
+  color: var(--primary);
+  font-size: 0.85rem;
+}
+
+.agenda-item__text {
+  font-size: 0.9rem;
+  color: var(--text-dark);
+}
+
+/* ============ SIDEBAR / BOOKING WIDGET ============ */
+.event-detail__sidebar {
+  position: sticky;
+  top: 100px;
+}
+
+.booking-widget {
+  background-color: var(--card);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+  padding: 26px;
+  text-align: center;
+}
+
+.booking-widget__label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.booking-widget__price {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.booking-widget__seats {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+}
+
+.booking-widget__cta {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.booking-widget__back {
+  width: 100%;
+}
+
+.booking-widget__perks {
+  margin-top: 22px;
+  text-align: left;
+}
+
+.booking-widget__perks li {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 992px) {
+  .event-detail__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .event-detail__sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .event-detail__title {
+    font-size: 1.9rem;
+  }
+
+  .event-detail__banner {
+    padding: 50px 0 40px;
+  }
+
+  .agenda-item {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .event-detail__title {
+    font-size: 1.6rem;
+  }
+}

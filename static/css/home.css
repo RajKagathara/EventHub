@@ -1,0 +1,384 @@
+/* static/css/home.css */
+/* Home page-specific styles only.
+   Navbar, footer, buttons, container, typography, fade-in animation,
+   and hamburger/responsive nav rules now live in global.css. */
+
+/* ============ HERO ============ */
+.hero {
+  background: linear-gradient(180deg, #EFF6FF 0%, #F8FAFC 100%);
+  padding: 80px 0;
+  overflow: hidden;
+}
+
+.hero__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.hero__content {
+  flex: 1 1 500px;
+}
+
+.hero__title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+}
+
+.hero__title span {
+  color: var(--primary);
+}
+
+.hero__desc {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 480px;
+  margin-bottom: 32px;
+}
+
+.hero__search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  background-color: #fff;
+  padding: 12px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+}
+
+.hero__search-input,
+.hero__search-select {
+  flex: 1 1 180px;
+  padding: 12px 14px;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: var(--transition);
+}
+
+.hero__search-input:focus,
+.hero__search-select:focus {
+  border-color: var(--primary);
+}
+
+.hero__illustration {
+  flex: 1 1 400px;
+  display: flex;
+  justify-content: center;
+}
+
+.hero__svg {
+  width: 100%;
+  max-width: 450px;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* ============ CATEGORIES ============ */
+.categories {
+  padding: 90px 0;
+}
+
+.categories__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 24px;
+}
+
+.category-card {
+  background-color: var(--card);
+  border-radius: var(--border-radius);
+  padding: 32px 20px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.category-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+  background-color: var(--primary);
+  color: #fff;
+}
+
+.category-card:hover h3,
+.category-card:hover p {
+  color: #fff;
+}
+
+.category-card__icon {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+}
+
+.category-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+  color: var(--text-dark);
+  transition: var(--transition);
+}
+
+.category-card p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+/* ============ FEATURED EVENTS (Home page section) ============ */
+.events {
+  padding: 90px 0;
+  background-color: #F1F5F9;
+}
+
+.events__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.event-card {
+  background-color: var(--card);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.event-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+}
+
+.event-card__image {
+  height: 180px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #2563EB, #1E40AF);
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 14px;
+}
+
+.event-card__image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.event-card__badge {
+  position: relative;
+  z-index: 1;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: var(--text-dark);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+
+.event-card__body {
+  padding: 22px;
+}
+
+.event-card__body h3 {
+  font-size: 1.15rem;
+  margin-bottom: 14px;
+  color: var(--text-dark);
+}
+
+.event-card__meta {
+  margin-bottom: 18px;
+}
+
+.event-card__meta li {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.event-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.event-card__price {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 1.05rem;
+}
+
+/* ============ FEATURES ("Why Choose EventHub") ============ */
+.features {
+  padding: 90px 0;
+}
+
+.features__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 26px;
+}
+
+.feature-card {
+  background-color: var(--card);
+  border-radius: var(--border-radius);
+  padding: 34px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+.feature-card__icon {
+  font-size: 2.3rem;
+  margin-bottom: 16px;
+}
+
+.feature-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  color: var(--text-dark);
+}
+
+.feature-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* ============ TESTIMONIALS ============ */
+.testimonials {
+  padding: 90px 0;
+  background-color: #F1F5F9;
+}
+
+.testimonials__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 26px;
+}
+
+.testimonial-card {
+  background-color: var(--card);
+  border-radius: var(--border-radius);
+  padding: 32px 26px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  text-align: center;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+.testimonial-card__avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  font-size: 1.1rem;
+}
+
+.testimonial-card__rating {
+  color: var(--accent);
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+
+.testimonial-card__text {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+  font-style: italic;
+}
+
+.testimonial-card__name {
+  font-size: 1rem;
+  color: var(--text-dark);
+}
+
+.testimonial-card__role {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ============ CALL TO ACTION ============ */
+.cta {
+  background: linear-gradient(135deg, var(--primary), #1E40AF);
+  padding: 80px 0;
+}
+
+.cta__inner {
+  text-align: center;
+  color: #fff;
+}
+
+.cta__inner h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.cta__inner p {
+  font-size: 1rem;
+  opacity: 0.9;
+  margin-bottom: 30px;
+}
+
+/* ============ HOME PAGE RESPONSIVE ============ */
+@media (max-width: 992px) {
+  .hero__title {
+    font-size: 2.3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero__inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero__desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero__search {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__title {
+    font-size: 1.9rem;
+  }
+
+  .cta__inner h2 {
+    font-size: 1.6rem;
+  }
+}

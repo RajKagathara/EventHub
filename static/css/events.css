@@ -1,0 +1,481 @@
+/* static/css/events.css */
+/* Events page-specific styles only.
+   This page is an APPLICATION page, not a landing page:
+   no large hero/banner — event cards are visible immediately below
+   a slim header and a sticky filter bar.
+   Navbar, footer, buttons, container, typography, fade-in animation,
+   and hamburger/responsive nav rules are inherited from global.css. */
+
+/* ============ COMPACT APP HEADER (replaces hero) ============ */
+.app-header {
+  background-color: var(--card);
+  border-bottom: 1px solid #E2E8F0;
+  padding: 24px 0;
+}
+
+.app-header__inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.breadcrumb {
+  display: flex;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.breadcrumb a {
+  color: var(--primary);
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.breadcrumb a:hover {
+  color: var(--primary-dark);
+}
+
+.breadcrumb__current {
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.app-header__title {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.app-header__count {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.app-header__count span {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* ============ FILTER BAR (sticky under navbar, app-style) ============ */
+.filters {
+  position: sticky;
+  top: 80px;
+  z-index: 900;
+  background-color: var(--bg);
+  padding: 16px 0;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.filters__bar {
+  background-color: var(--card);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  padding: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.filters__input,
+.filters__select {
+  flex: 1 1 150px;
+  padding: 11px 14px;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.88rem;
+  color: var(--text-dark);
+  background-color: #fff;
+  outline: none;
+  transition: var(--transition);
+}
+
+.filters__input:focus,
+.filters__select:focus {
+  border-color: var(--primary);
+}
+
+.filters__actions {
+  display: flex;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+/* ============ EVENTS LISTING (cards render immediately) ============ */
+.events-listing {
+  padding: 32px 0 80px;
+}
+
+.listing-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.listing-toolbar__count {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.listing-toolbar__count span {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.listing-toolbar__controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.listing-toolbar__controls .filters__select {
+  min-width: 190px;
+}
+
+/* View Toggle */
+.view-toggle {
+  display: flex;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.view-toggle__btn {
+  background-color: transparent;
+  padding: 10px 14px;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.view-toggle__btn.active {
+  background-color: var(--primary);
+}
+
+.view-icon {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
+.view-toggle__btn.active .view-icon {
+  color: #fff;
+}
+
+.view-icon--grid {
+  background: repeating-linear-gradient(
+    to right, currentColor 0 7px, transparent 7px 9px
+  ),
+  repeating-linear-gradient(
+    to bottom, currentColor 0 7px, transparent 7px 9px
+  );
+}
+
+.view-icon--list {
+  background: repeating-linear-gradient(
+    to bottom, currentColor 0 3px, transparent 3px 6px
+  );
+}
+
+/* ============ EVENTS GRID ============ */
+.events__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 26px;
+}
+
+/* Base card look reuses the site-wide card pattern (bg, radius, shadow, hover lift) */
+.event-card {
+  background-color: var(--card);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.event-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+.event-card__image {
+  height: 160px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #2563EB, #1E40AF);
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 14px;
+}
+
+.event-card__image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.event-card__badge {
+  position: relative;
+  z-index: 1;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: var(--text-dark);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+
+.event-card__body {
+  padding: 20px;
+}
+
+.event-card__body h3 {
+  font-size: 1.08rem;
+  margin-bottom: 8px;
+  color: var(--text-dark);
+}
+
+.event-card__desc {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.event-card__meta {
+  margin-bottom: 12px;
+}
+
+.event-card__meta li {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.event-card__stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.event-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.event-card__price {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 1rem;
+}
+
+/* ============ LIST VIEW LAYOUT ============ */
+.events__grid.list-view {
+  grid-template-columns: 1fr;
+}
+
+.events__grid.list-view .event-card {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.events__grid.list-view .event-card__image {
+  width: 240px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.events__grid.list-view .event-card__body {
+  flex: 1;
+}
+
+/* ============ HIDDEN CARD (for filtering) ============ */
+.event-card.is-hidden {
+  display: none;
+}
+
+.no-results {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 1rem;
+  padding: 40px 0;
+}
+
+/* ============ PAGINATION ============ */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 44px;
+  flex-wrap: wrap;
+}
+
+.pagination__list {
+  display: flex;
+  gap: 8px;
+}
+
+.pagination__btn {
+  background-color: #fff;
+  border: 1px solid #E2E8F0;
+  color: var(--text-dark);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+
+.pagination__btn:hover {
+  background-color: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.pagination__btn.active {
+  background-color: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.pagination__btn--nav {
+  font-weight: 600;
+}
+
+.pagination__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination__btn:disabled:hover {
+  background-color: #fff;
+  color: var(--text-dark);
+  border-color: #E2E8F0;
+}
+
+/* ============ NEWSLETTER SECTION ============ */
+.newsletter {
+  background: linear-gradient(135deg, var(--primary), #1E40AF);
+  padding: 70px 0;
+}
+
+.newsletter__inner {
+  text-align: center;
+  color: #fff;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.newsletter__inner h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.newsletter__inner p {
+  opacity: 0.9;
+  margin-bottom: 30px;
+  font-size: 0.98rem;
+}
+
+.newsletter__form {
+  display: flex;
+  gap: 12px;
+  background-color: #fff;
+  padding: 8px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+}
+
+.newsletter__input {
+  flex: 1;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  color: var(--text-dark);
+}
+
+/* ============ EVENTS PAGE RESPONSIVE ============ */
+@media (max-width: 768px) {
+  .filters {
+    top: 0;
+    position: static;
+  }
+
+  .app-header__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filters__bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filters__actions {
+    flex-direction: column;
+  }
+
+  .listing-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .listing-toolbar__controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .events__grid.list-view .event-card {
+    flex-direction: column;
+  }
+
+  .events__grid.list-view .event-card__image {
+    width: 100%;
+    height: 160px;
+  }
+
+  .newsletter__form {
+    flex-direction: column;
+  }
+
+  .app-header__title {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .pagination__list {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+}

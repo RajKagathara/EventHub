@@ -1,0 +1,529 @@
+/* static/css/auth.css */
+/* Authentication styles: Login, Register, Forgot Password */
+
+/* ============ AUTH SECTION ============ */
+
+.auth {
+  min-height: calc(100vh - 350px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 20px;
+  background-color: var(--bg);
+}
+
+.auth__wrapper {
+  width: 100%;
+  max-width: 1000px;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  background-color: var(--card);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+
+/* ============ BRANDING PANEL ============ */
+
+.auth__panel {
+  background: linear-gradient(160deg, var(--primary), #1E3A8A);
+  color: #fff;
+  padding: 50px 40px;
+  display: flex;
+  align-items: center;
+}
+
+.auth__panel-content {
+  width: 100%;
+}
+
+.auth__panel-logo {
+  color: #fff !important;
+  font-size: 1.5rem;
+  margin-bottom: 40px;
+  display: inline-block;
+}
+
+.auth__panel-logo span {
+  color: var(--accent) !important;
+}
+
+.auth__panel h2 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.auth__panel p {
+  font-size: 0.92rem;
+  opacity: 0.9;
+  line-height: 1.7;
+  margin-bottom: 26px;
+}
+
+.auth__panel-list li {
+  font-size: 0.88rem;
+  margin-bottom: 12px;
+  opacity: 0.95;
+}
+
+
+/* ============ FORM SIDE ============ */
+
+.auth__form-side {
+  padding: 50px 45px;
+  display: flex;
+  align-items: center;
+}
+
+.auth__form-box {
+  width: 100%;
+}
+
+.auth__title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.auth__subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 26px;
+}
+
+.auth__title--center,
+.auth__subtitle--center {
+  text-align: center;
+}
+
+
+/* ============ SOCIAL LOGIN ============ */
+
+.auth__social-btn {
+  width: 100%;
+  justify-content: center;
+  margin-bottom: 20px;
+  border-color: #E2E8F0;
+  color: var(--text-dark);
+}
+
+.auth__social-btn:hover {
+  background-color: var(--bg);
+  border-color: #CBD5E1;
+  color: var(--text-dark);
+  transform: translateY(-2px);
+}
+
+
+/* ============ DIVIDER ============ */
+
+.auth__divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  margin-bottom: 24px;
+}
+
+.auth__divider::before,
+.auth__divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: #E2E8F0;
+}
+
+.auth__divider span {
+  padding: 0 14px;
+  white-space: nowrap;
+}
+
+
+/* ============ FORM ============ */
+
+.auth__form {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+
+/* ============ INPUTS ============ */
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group input[type="password"] {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  background-color: #fff;
+  outline: none;
+  transition: var(--transition);
+}
+
+.form-group input:focus {
+  border-color: var(--primary);
+}
+
+
+/* ============ VALIDATION ============ */
+
+.form-group.has-error input {
+  border-color: #DC2626;
+}
+
+.form-error {
+  display: none;
+  font-size: 0.78rem;
+  color: #DC2626;
+  margin-top: 6px;
+}
+
+.form-group.has-error .form-error {
+  display: block;
+}
+
+
+/* ============ PASSWORD SHOW/HIDE ============ */
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 46px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: transparent;
+  padding: 6px;
+  border-radius: 6px;
+  transition: var(--transition);
+}
+
+.password-toggle:hover {
+  background-color: var(--bg);
+}
+
+.password-toggle__icon {
+  font-size: 1rem;
+  opacity: 0.6;
+}
+
+.password-toggle.active .password-toggle__icon {
+  opacity: 1;
+}
+
+
+/* ============ TERMS CHECKBOX ============ */
+
+.form-group .terms-label {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.form-group .terms-label input[type="checkbox"] {
+  position: static;
+  opacity: 1;
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  margin: 2px 0 0 0;
+  padding: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.terms-label span {
+  flex: 1;
+  line-height: 1.6;
+}
+
+.terms-label a {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.terms-label a:hover {
+  text-decoration: underline;
+}
+
+
+/* ============ REMEMBER ME CHECKBOX ============ */
+
+.checkbox {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox input[type="checkbox"] {
+  position: static;
+  opacity: 1;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+
+/* ============ LOGIN ROW ============ */
+
+.auth__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+
+/* ============ LINKS ============ */
+
+.auth__link {
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.auth__link:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+
+/* ============ REGISTER ROLE TOGGLE ============ */
+
+.role-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.role-toggle input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.role-toggle__option {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  border: 2px solid #E2E8F0;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: var(--transition);
+  text-align: center;
+  margin-bottom: 0 !important;
+}
+
+.role-toggle__icon {
+  font-size: 1.4rem;
+}
+
+
+/* Attendee selected */
+
+#roleAttendee:checked + .role-toggle__option {
+  border-color: var(--primary);
+  background-color: #EFF6FF;
+  color: var(--primary);
+}
+
+
+/* Organizer selected */
+
+#roleOrganizer:checked + .role-toggle__option {
+  border-color: var(--primary);
+  background-color: #EFF6FF;
+  color: var(--primary);
+}
+
+.role-toggle__option:hover {
+  border-color: var(--primary);
+}
+
+
+/* ============ SUBMIT BUTTON ============ */
+
+.auth__submit {
+  width: 100%;
+  margin-top: 6px;
+}
+
+
+/* ============ LOGIN / REGISTER SWITCH ============ */
+
+.auth__switch {
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-top: 22px;
+}
+
+.auth__switch a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.auth__switch a:hover {
+  text-decoration: underline;
+}
+
+
+/* ============================================================
+   FORGOT PASSWORD
+   ============================================================ */
+
+.auth--centered {
+  padding: 60px 20px;
+}
+
+.auth__card {
+  width: 100%;
+  max-width: 460px;
+  background-color: var(--card);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-lg);
+  padding: 46px 40px;
+  text-align: center;
+}
+
+.auth__icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: #EFF6FF;
+  color: var(--primary);
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 22px;
+}
+
+.auth__icon--success {
+  background-color: #DCFCE7;
+  animation: pop-in 0.4s ease;
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.auth__card .auth__form {
+  text-align: left;
+  margin-top: 10px;
+}
+
+.auth__resend {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+}
+
+.auth__success .auth__submit {
+  display: flex;
+  text-decoration: none;
+}
+
+
+/* ============ RESPONSIVE ============ */
+
+@media (max-width: 900px) {
+
+  .auth__wrapper {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+  }
+
+  .auth__panel {
+    display: none;
+  }
+
+  .auth__form-side {
+    padding: 40px 30px;
+  }
+}
+
+
+@media (max-width: 600px) {
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .role-toggle {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .auth__row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .auth__card {
+    padding: 34px 24px;
+  }
+}
+@media (max-width: 420px) {
+  .auth__title {
+    font-size: 1.35rem;
+  }
+}

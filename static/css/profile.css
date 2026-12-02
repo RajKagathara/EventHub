@@ -1,0 +1,239 @@
+/* static/css/profile.css */
+/* My Profile page-specific styles only.
+   Navbar, footer, buttons, container, typography, fade-in animation,
+   .app-header, .breadcrumb, .panel-card, .status-badge, and
+   .quick-action-card are inherited from global.css / organizer.css
+   (already loaded via base.html for logged-in pages). */
+
+/* ============ PROFILE LAYOUT ============ */
+.profile {
+  padding: 36px 0 90px;
+  background-color: var(--bg);
+}
+
+.profile__grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* ============ PROFILE SUMMARY CARD ============ */
+.profile__sidebar {
+  position: sticky;
+  top: 100px;
+}
+
+.profile-card {
+  background-color: var(--card);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.profile-card__avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), #1E40AF);
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+}
+
+.profile-card__name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.profile-card__role {
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.profile-card__meta {
+  text-align: left;
+  margin-bottom: 24px;
+}
+
+.profile-card__meta li {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  word-break: break-word;
+}
+
+.profile-card__meta li:last-child {
+  margin-bottom: 0;
+}
+
+.profile-card__edit {
+  width: 100%;
+}
+
+/* ============ PROFILE MAIN ============ */
+.profile__main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ============ EDIT PROFILE PAGE ============ */
+.edit-profile__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.edit-profile__breadcrumb a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.edit-profile__breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.edit-profile__wrap {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.edit-profile__summary {
+  position: sticky;
+  top: 100px;
+}
+
+.edit-profile__hint {
+  margin-top: 18px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  text-align: left;
+}
+
+.edit-profile__form-card {
+  padding: 32px;
+}
+
+.edit-profile__form {
+  margin-top: 20px;
+}
+
+.edit-profile__form .form-group input:disabled {
+  background-color: #F1F5F9;
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.edit-profile__field-note {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.edit-profile__actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+  .edit-profile__wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .edit-profile__summary {
+    position: static;
+  }
+}
+
+@media (max-width: 480px) {
+  .edit-profile__form-card {
+    padding: 22px;
+  }
+
+  .edit-profile__actions {
+    flex-direction: column;
+  }
+
+  .edit-profile__actions .btn {
+    width: 100%;
+  }
+}
+
+/* ============ INFO GRID (Account Information) ============ */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  background-color: var(--bg);
+  border-radius: 8px;
+}
+
+.info-item__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.info-item__value {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  word-break: break-word;
+}
+
+/* ============ QUICK LINKS ============ */
+.profile-quick-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.quick-action-card--danger:hover {
+  color: #DC2626;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 900px) {
+  .profile__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile__sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-card {
+    padding: 26px 18px;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+}
