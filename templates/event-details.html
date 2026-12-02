@@ -1,0 +1,135 @@
+{% extends "base.html" %} {% load static %} {% block title %} {{ event.title }}
+{% endblock %} {% block css %}
+<link rel="stylesheet" href="{% static 'css/event-details.css' %}" />
+{% endblock %} {% block content %}
+
+<!-- ============ EVENT DETAILS ============ -->
+<section class="event-detail" id="eventDetail" data-event-id="{{ event.id }}">
+  <div class="event-detail__banner{% if event.banner %} event-detail__banner--image{% endif %}"
+       {% if event.banner %}style="background-image: linear-gradient(rgba(15, 23, 42, 0.58), rgba(30, 64, 175, 0.75)), url('{{ event.banner.url }}');"{% endif %}>
+    <div class="container event-detail__banner-inner fade-in">
+      <span class="event-card__badge event-detail__badge">
+        {{ event.category }}
+      </span>
+
+      <h1 class="event-detail__title">{{ event.title }}</h1>
+
+      <p class="event-detail__tagline">{{ event.description }}</p>
+    </div>
+  </div>
+
+  <div class="container event-detail__content">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb fade-in" aria-label="breadcrumb">
+      <a href="{% url 'home' %}">Home</a>
+      <span>/</span>
+      <a href="{% url 'events' %}">Events</a>
+      <span>/</span>
+      <span class="breadcrumb__current">{{ event.title }}</span>
+    </nav>
+
+    <div class="event-detail__grid">
+      <!-- Main Info -->
+      <div class="event-detail__main fade-in">
+        <div class="event-detail__meta-cards">
+          <div class="meta-card">
+            <span class="meta-card__icon">📅</span>
+            <div>
+              <p class="meta-card__label">Date & Time</p>
+              <p class="meta-card__value">
+                {{ event.date }} · {{ event.time }}
+              </p>
+            </div>
+          </div>
+          <div class="meta-card">
+            <span class="meta-card__icon">📍</span>
+            <div>
+              <p class="meta-card__label">Venue</p>
+              <p class="meta-card__value">
+                {{ event.venue }}, {{ event.city }}
+              </p>
+            </div>
+          </div>
+          <div class="meta-card">
+            <span class="meta-card__icon">🎟️</span>
+            <div>
+              <p class="meta-card__label">Seats Available</p>
+              <p class="meta-card__value" id="seatsAvailable">
+                {{ event.available_seats }} left
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="event-detail__section">
+          <h2>Organizer</h2>
+          <div class="organizer-card">
+            <div class="organizer-card__avatar">{{ event.organizer|first|upper }}</div>
+            <div>
+              <p class="organizer-card__name">{{ event.organizer }}</p>
+              <p class="organizer-card__meta">
+                {{ organizer_event_count }} event{{ organizer_event_count|pluralize }} hosted
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="event-detail__section">
+          <h2>About This Event</h2>
+          <p class="event-detail__desc">{{ event.description }}</p>
+        </div>
+
+        <div class="event-detail__section">
+          <h2>Event Agenda</h2>
+          {% if event.agenda %}
+          <ul class="agenda-list">
+            {% for agenda_item in event.agenda.splitlines %}
+            {% if agenda_item %}
+            <li class="agenda-item">
+              <span class="agenda-item__text">{{ agenda_item }}</span>
+            </li>
+            {% endif %}
+            {% endfor %}
+          </ul>
+          {% else %}
+          <p class="event-detail__desc">The agenda will be announced soon.</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Sticky Booking Sidebar -->
+      <aside class="event-detail__sidebar fade-in">
+        <div class="booking-widget">
+          <p class="booking-widget__label">Ticket Price</p>
+          <p class="booking-widget__price">₹{{ event.price }}</p>
+          <p class="booking-widget__seats">
+            🎟️ {{ event.available_seats }} seats left
+          </p>
+
+          {% if is_organizer_owner %}
+          <p class="booking-widget__seats">You manage this event.</p>
+          {% elif event.available_seats > 0 %}
+          <a href="{% url 'booking' event.id %}" class="btn btn--primary btn--lg booking-widget__cta" id="bookNowBtn">Book Now</a>
+          {% else %}
+          <span class="btn btn--outline btn--lg booking-widget__cta">Sold Out</span>
+          {% endif %}
+          <a
+            href="{% url 'events' %}"
+            class="btn btn--outline booking-widget__back"
+          >
+            Back to Events
+          </a>
+
+          <ul class="booking-widget__perks">
+            <li>✅ Instant confirmation</li>
+            <li>✅ Booking confirmation</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% endblock %} {% block js %}
+<script src="{% static 'js/event-details.js' %}"></script>
+{% endblock %}

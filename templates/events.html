@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Events
+{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/events.css' %}?v=2">
+{% endblock %}
+
+{% block content %}
+    <!-- ============ COMPACT PAGE HEADER (App-style, no hero) ============ -->
+    <section class="app-header">
+      <div class="container app-header__inner">
+        <div class="app-header__text">
+          <h1 class="app-header__title">Explore Events</h1>
+
+          <p class="app-header__count">
+            <span id="resultCount">{{ event_count }}</span> events available
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FILTER BAR (sticky, compact, app-style) ============ -->
+    <section class="filters" id="filtersBar">
+      <div class="container">
+        <form class="filters__bar" id="filterForm" method="get">
+          <input
+            type="text"
+            class="filters__input"
+            id="filterSearch"
+            name="search"
+            value="{{ request.GET.search }}"
+            placeholder="Search by event name..."
+          />
+
+          <select class="filters__select" id="filterCategory" name="category">
+            <option value="">All Categories</option>
+            {% for value, label in categories %}
+            <option value="{{ value }}" {% if request.GET.category == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+
+          <select class="filters__select" id="filterCity" name="city">
+            <option value="">All Cities</option>
+            {% for value, label in cities %}
+            <option value="{{ value }}" {% if request.GET.city == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+
+          <input type="date" class="filters__select" id="filterDate" name="date" value="{{ request.GET.date }}" />
+
+          <select class="filters__select" id="filterPrice">
+            <option value="">Any Price</option>
+            <option value="free">Free</option>
+            <option value="0-500">Under ₹500</option>
+            <option value="500-1000">₹500 - ₹1000</option>
+            <option value="1000-2000">₹1000 - ₹2000</option>
+            <option value="2000+">Above ₹2000</option>
+          </select>
+
+          <div class="filters__actions">
+            <button type="submit" class="btn btn--primary btn--sm">
+              Search
+            </button>
+            <button
+              type="button"
+              class="btn btn--outline btn--sm"
+              id="clearFilters"
+            >
+              Clear
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ EVENTS LISTING (cards visible immediately) ============ -->
+    <section class="events-listing" id="events">
+      <div class="container">
+        <!-- Toolbar: Sorting + View Toggle -->
+        <div class="listing-toolbar">
+          <p class="listing-toolbar__count">
+            <span id="resultCountToolbar">{{ event_count }}</span> results
+          </p>
+
+          <div class="listing-toolbar__controls">
+            <select class="filters__select" id="sortSelect">
+              <option value="latest">Latest</option>
+              <option value="oldest">Oldest</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+            </select>
+
+            <div class="view-toggle" id="viewToggle">
+              <button
+                class="view-toggle__btn active"
+                data-view="grid"
+                aria-label="Grid view"
+              >
+                <span class="view-icon view-icon--grid"></span>
+              </button>
+              <button
+                class="view-toggle__btn"
+                data-view="list"
+                aria-label="List view"
+              >
+                <span class="view-icon view-icon--list"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Events Grid -->
+        <div class="events__grid" id="eventsGrid">
+          {% for event in events %}
+
+          <div class="event-card fade-in"
+               data-category="{{ event.category|lower }}"
+               data-city="{{ event.city|lower }}"
+               data-date="{{ event.date|date:'Y-m-d' }}"
+               data-price="{{ event.price }}">
+            <div class="event-card__image">
+              {% if event.banner %}
+              <img src="{{ event.banner.url }}" alt="{{ event.title }} event banner">
+              {% endif %}
+              <span class="event-card__badge"> {{ event.category }} </span>
+            </div>
+
+            <div class="event-card__body">
+              <h3>{{ event.title }}</h3>
+
+              <p class="event-card__desc">{{ event.description }}</p>
+
+              <ul class="event-card__meta">
+                <li>📅 {{ event.date }} 🕙 {{ event.time }}</li>
+
+                <li>📍 {{ event.venue }}, {{ event.city }}</li>
+
+                <li>👤 {{ event.organizer }}</li>
+              </ul>
+
+              <div class="event-card__stats">
+                <span> 🎟️ {{ event.available_seats }} seats left </span>
+              </div>
+
+              <div class="event-card__footer">
+                <span class="event-card__price"> ₹{{ event.price }} </span>
+
+                <a href="{% url 'event_details' event.id %}" class="btn btn--primary btn--sm">View Details</a>
+              </div>
+            </div>
+          </div>
+
+          {% endfor %}
+        </div>
+
+        <!-- No Results Message (hidden by default) -->
+        <p class="no-results" id="noResults" hidden>
+          No events match your filters. Try adjusting your search.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- ============ NEWSLETTER SECTION ============ -->
+    <section class="newsletter">
+      <div class="container newsletter__inner fade-in">
+        <h2>Stay in the Loop</h2>
+        <p>
+          Subscribe to get notified about new events, exclusive offers, and
+          early-bird ticket deals.
+        </p>
+        <form class="newsletter__form" id="newsletterForm">
+          <input
+            type="email"
+            class="newsletter__input"
+            placeholder="Enter your email address"
+            required
+          />
+          <button type="submit" class="btn btn--accent">Subscribe</button>
+        </form>
+      </div>
+    </section>
+
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'js/events.js' %}"></script>
+{% endblock %}

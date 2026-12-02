@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Create Event{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/organizer.css' %}">
+{% endblock %}
+{% block content %}
+
+
+<!-- ============ ORGANIZER SHELL (Sidebar + Content) ============ -->
+<div class="organizer-shell">
+
+  <!-- Sidebar -->
+  <aside class="organizer-sidebar" id="organizerSidebar">
+    <nav class="organizer-sidebar__nav">
+      <a href="{% url 'organizer-dashboard' %}" class="organizer-sidebar__link">
+        <span class="organizer-sidebar__icon">📊</span> Dashboard
+      </a>
+      <a href="{% url 'create_event' %}" class="organizer-sidebar__link active">
+        <span class="organizer-sidebar__icon">➕</span> Create Event
+      </a>
+      <a href="{% url 'manage-events' %}" class="organizer-sidebar__link">
+        <span class="organizer-sidebar__icon">🗂️</span> Manage Events
+      </a>
+      <a href="{% url 'organizer-bookings' %}" class="organizer-sidebar__link">
+        <span class="organizer-sidebar__icon">🎟️</span> View Bookings
+      </a>
+      <div class="organizer-sidebar__divider"></div>
+      <a href="{% url 'home' %}" class="organizer-sidebar__link">
+        <span class="organizer-sidebar__icon">🌐</span> Back to Website
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="organizer-main">
+    <div class="container organizer-container">
+
+      <div class="page-heading fade-in">
+        <div>
+          <h1>Create New Event</h1>
+          <p>Fill in the details below to publish a new event on EventHub.</p>
+        </div>
+      </div>
+
+      <!-- Django: form should POST to the event-create view; add {% csrf_token %} inside <form> -->
+      <form
+      method="POST"
+       enctype="multipart/form-data"
+       class="event-form fade-in"
+      id="eventForm">
+
+    {% csrf_token %}
+
+        <!-- Banner Upload -->
+        <div class="form-card">
+          <h2 class="form-card__title">Event Banner</h2>
+          <label class="banner-upload" for="bannerUpload" id="bannerUploadLabel">
+            <div class="banner-upload__placeholder" id="bannerPlaceholder">
+              <span class="banner-upload__icon">🖼️</span>
+              <p>Click to upload a banner image</p>
+              <span class="banner-upload__hint">Recommended size: 1200×400px, JPG or PNG</span>
+            </div>
+            <img class="banner-upload__preview" id="bannerPreview" alt="Banner preview" hidden>
+            <input type="file" id="bannerUpload" name="banner" accept="image/*" hidden>
+          </label>
+        </div>
+
+        <!-- Basic Info -->
+        <div class="form-card">
+          <h2 class="form-card__title">Basic Information</h2>
+
+          <div class="form-group">
+            <label for="eventTitle">Event Title</label>
+            <input type="text" id="eventTitle" name="title" placeholder="e.g. AI Summit 2026" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="eventCategory">Category</label>
+              <select id="eventCategory" name="category" required>
+                <option value="">Select Category</option>
+                <option value="Tech">Tech</option>
+                <option value="Music">Music</option>
+                <option value="Business">Business</option>
+                <option value="Workshop">Workshop</option>
+                <option value="Sports">Sports</option>
+                <option value="Education">Education</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="eventCity">City</label>
+              <select id="eventCity" name="city" required>
+                <option value="">Select City</option>
+                {% for value, label in city_choices %}
+                <option value="{{ value }}">{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="eventDescription">Description</label>
+            <textarea id="eventDescription" name="description" rows="5" placeholder="Describe what attendees can expect from this event..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="eventAgenda">Event Agenda</label>
+            <textarea id="eventAgenda" name="agenda" rows="5" placeholder="Add one agenda item per line"></textarea>
+          </div>
+        </div>
+
+        <!-- Venue & Schedule -->
+        <div class="form-card">
+          <h2 class="form-card__title">Venue & Schedule</h2>
+
+          <div class="form-group">
+            <label for="eventVenue">Venue</label>
+            <input type="text" id="eventVenue" name="venue" placeholder="e.g. Tech Park Convention Center" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="eventDate">Date</label>
+              <input type="date" id="eventDate" name="date" required>
+            </div>
+            <div class="form-group">
+              <label for="eventTime">Time</label>
+              <input type="time" id="eventTime" name="time" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pricing & Capacity -->
+        <div class="form-card">
+          <h2 class="form-card__title">Pricing & Capacity</h2>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ticketPrice">Ticket Price (₹)</label>
+              <input type="number" id="ticketPrice" name="price" placeholder="0 for Free event" min="0" required>
+            </div>
+            <div class="form-group">
+              <label for="totalSeats">Total Seats</label>
+              <input type="number" id="totalSeats" name="total_seats" placeholder="e.g. 200" min="1" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="event-form__actions">
+          <button type="submit" class="btn btn--primary btn--lg" id="publishBtn" data-action="publish">Publish Event</button>
+          <button type="submit" class="btn btn--outline btn--lg" id="draftBtn" data-action="draft">Save Draft</button>
+          <a href="{% url 'manage-events' %}" class="btn btn--outline btn--lg">Cancel</a>
+        </div>
+
+        <!-- Hidden field to tell Django which action was clicked -->
+        <input type="hidden" name="action" id="formAction" value="publish">
+      </form>
+
+    </div>
+  </main>
+</div>
+{% endblock %}
+{% block js %}
+<script src="{% static 'js/organizer.js' %}?v=2"></script>
+{% endblock %}  

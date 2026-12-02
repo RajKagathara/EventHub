@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Organizer Dashboard{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/organizer.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="organizer-shell">
+
+  <!-- Sidebar -->
+  <aside class="organizer-sidebar" id="organizerSidebar">
+    <nav class="organizer-sidebar__nav">
+
+      <a href="{% url 'organizer-dashboard' %}" class="organizer-sidebar__link active">
+        <span class="organizer-sidebar__icon">📊</span> Dashboard
+      </a>
+
+      <a href="{% url 'create_event' %}" class="organizer-sidebar__link">
+        <span class="organizer-sidebar__icon">➕</span> Create Event
+      </a>
+
+      <a href="{% url 'manage-events' %}" class="organizer-sidebar__link">
+        <span class="organizer-sidebar__icon">🗂️</span> Manage Events
+      </a>
+
+      <a href="{% url 'organizer-bookings' %}" class="organizer-sidebar__link">
+        <span class="organizer-sidebar__icon">🎟️</span> View Bookings
+      </a>
+
+      <div class="organizer-sidebar__divider"></div>
+
+      <a href="{% url 'home' %}" class="organizer-sidebar__link">
+        <span class="organizer-sidebar__icon">🌐</span> Back to Website
+      </a>
+
+    </nav>
+  </aside>
+
+
+  <!-- Main Content -->
+  <main class="organizer-main">
+    <div class="container organizer-container">
+
+      <!-- Welcome Card -->
+      <div class="welcome-card fade-in">
+        <div>
+          <h1>Welcome back, {{ first_name }} 👋</h1>
+          <p>Here's what's happening with your events today.</p>
+        </div>
+
+        <a href="{% url 'create_event' %}" class="btn btn--accent">
+          + Create New Event
+        </a>
+      </div>
+
+
+      <!-- Stat Cards -->
+      <div class="stats-grid fade-in">
+
+        <div class="stat-card">
+          <div class="stat-card__icon">🗓️</div>
+          <div>
+            <p class="stat-card__value">{{ total_events }}</p>
+            <p class="stat-card__label">Total Events</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-card__icon">🎟️</div>
+          <div>
+            <p class="stat-card__value">{{ total_bookings }}</p>
+            <p class="stat-card__label">Total Bookings</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-card__icon">💰</div>
+          <div>
+            <p class="stat-card__value">₹{{ total_revenue }}</p>
+            <p class="stat-card__label">Total Revenue</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-card__icon">⏳</div>
+          <div>
+            <p class="stat-card__value">{{ upcoming_events }}</p>
+            <p class="stat-card__label">Upcoming Events</p>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- Recent Bookings + Recent Events -->
+      <div class="dashboard-grid">
+
+        <!-- Recent Bookings -->
+        <div class="panel-card fade-in">
+
+          <div class="panel-card__header">
+            <h2>Recent Bookings</h2>
+            <a href="{% url 'organizer-bookings' %}" class="panel-card__link">
+              View All
+            </a>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="data-table">
+
+              <thead>
+                <tr>
+                  <th>Attendee</th>
+                  <th>Event</th>
+                  <th>Tickets</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                {% for b in recent_bookings %}
+                <tr>
+                  <td>{{ b.full_name }}</td>
+                  <td>{{ b.event.title }}</td>
+                  <td>{{ b.number_of_tickets }}</td>
+                  <td>
+                    <span class="status-badge status-badge--published">Confirmed</span>
+                  </td>
+                </tr>
+                {% empty %}
+                <tr>
+                  <td colspan="4" style="text-align: center;">No bookings yet.</td>
+                </tr>
+                {% endfor %}
+
+              </tbody>
+
+            </table>
+          </div>
+        </div>
+
+
+        <!-- Recent Events -->
+        <div class="panel-card fade-in">
+
+          <div class="panel-card__header">
+            <h2>Recent Events</h2>
+
+            <a href="{% url 'manage-events' %}" class="panel-card__link">
+              View All
+            </a>
+          </div>
+
+          <ul class="recent-events-list">
+
+            {% for e in recent_events %}
+            <li class="recent-event-item">
+
+              {% if e.banner %}
+              <img src="{{ e.banner.url }}" class="recent-event-item__thumb" alt="{{ e.title }}"
+                   style="object-fit:cover;">
+              {% else %}
+              <div class="recent-event-item__thumb"
+                   style="background:linear-gradient(135deg,#2563EB,#1E40AF);">
+              </div>
+              {% endif %}
+
+              <div class="recent-event-item__info">
+                <h4>{{ e.title }}</h4>
+                {% if e.status == "draft" %}
+                <p>Draft · Not published yet</p>
+                {% else %}
+                <p>{{ e.date|date:"M d, Y" }} · {{ e.available_seats }} seats left</p>
+                {% endif %}
+              </div>
+
+              <span class="status-badge status-badge--{{ e.status }}">
+                {{ e.get_status_display }}
+              </span>
+
+            </li>
+            {% empty %}
+            <li class="recent-event-item">
+              <div class="recent-event-item__info">
+                <h4>No events yet</h4>
+                <p>Create your first event to see it here.</p>
+              </div>
+            </li>
+            {% endfor %}
+
+          </ul>
+
+        </div>
+
+      </div>
+
+
+      <!-- Quick Actions -->
+      <div class="quick-actions fade-in">
+
+        <a href="{% url 'create_event' %}" class="quick-action-card">
+          <span class="quick-action-card__icon">➕</span>
+          <span>Create Event</span>
+        </a>
+
+        <a href="{% url 'manage-events' %}" class="quick-action-card">
+          <span class="quick-action-card__icon">🗂️</span>
+          <span>Manage Events</span>
+        </a>
+
+        <a href="{% url 'organizer-bookings' %}" class="quick-action-card">
+          <span class="quick-action-card__icon">🎟️</span>
+          <span>View Bookings</span>
+        </a>
+
+        <a href="{% url 'home' %}" class="quick-action-card">
+          <span class="quick-action-card__icon">🌐</span>
+          <span>Visit Website</span>
+        </a>
+
+      </div>
+
+    </div>
+  </main>
+
+</div>
+
+{% endblock %}
+
+
+{% block js %}
+<script src="{% static 'js/organizer.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,303 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Manage Events{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/organizer.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="organizer-shell">
+
+  <!-- Sidebar -->
+  <aside class="organizer-sidebar" id="organizerSidebar">
+    <nav class="organizer-sidebar__nav">
+
+      <a href="{% url 'organizer-dashboard' %}" class="organizer-sidebar__link">
+        <span class="organizer-sidebar__icon">📊</span> Dashboard
+      </a>
+
+      <a href="{% url 'create_event' %}" class="organizer-sidebar__link">
+        <span class="organizer-sidebar__icon">➕</span> Create Event
+      </a>
+
+      <a href="{% url 'manage-events' %}" class="organizer-sidebar__link active">
+        <span class="organizer-sidebar__icon">🗂️</span> Manage Events
+      </a>
+
+      <a href="{% url 'organizer-bookings' %}" class="organizer-sidebar__link">
+        <span class="organizer-sidebar__icon">🎟️</span> View Bookings
+      </a>
+
+      <div class="organizer-sidebar__divider"></div>
+
+      <a href="{% url 'home' %}" class="organizer-sidebar__link">
+        <span class="organizer-sidebar__icon">🌐</span> Back to Website
+      </a>
+
+    </nav>
+  </aside>
+
+
+  <!-- Main Content -->
+  <main class="organizer-main">
+    <div class="container organizer-container">
+
+      <!-- Heading -->
+      <div class="page-heading fade-in">
+        <div>
+          <h1>Manage Events</h1>
+          <p>View, edit, and manage all the events you've created.</p>
+        </div>
+
+        <a href="{% url 'create_event' %}" class="btn btn--primary">
+          + Create Event
+        </a>
+      </div>
+
+
+      <!-- Search + Filter -->
+      <div class="table-toolbar fade-in">
+
+        <input
+          type="text"
+          class="table-toolbar__search"
+          id="eventSearch"
+          placeholder="Search events by name..."
+        >
+
+        <select class="table-toolbar__select" id="statusFilter">
+          <option value="">All Statuses</option>
+          <option value="published">Published</option>
+          <option value="draft">Draft</option>
+          <option value="completed">Completed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+
+      </div>
+
+
+      <!-- Events Table -->
+      <div class="panel-card fade-in">
+        <div class="table-wrapper">
+
+          <table class="data-table" id="eventsTable">
+
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Price</th>
+                <th>Seats</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              {% for event in organizer_events %}
+
+              <tr
+                data-status="{{ event.status }}"
+                data-name="{{ event.title|lower }}"
+                data-event-id="{{ event.id }}"
+              >
+
+                <!-- Event -->
+                <td class="event-cell">
+
+                  {% if event.banner %}
+
+                  <img
+                    src="{{ event.banner.url }}"
+                    class="event-cell__thumb"
+                    alt="{{ event.title }}"
+                  >
+
+                  {% else %}
+
+                  <span
+                    class="event-cell__thumb"
+                    style="background: linear-gradient(135deg, #2563EB, #1E40AF);"
+                  ></span>
+
+                  {% endif %}
+
+                  {{ event.title }}
+
+                </td>
+
+
+                <!-- Category -->
+                <td>
+                  {{ event.category }}
+                </td>
+
+
+                <!-- Date -->
+                <td>
+                  {{ event.date|date:"M d, Y" }}
+                </td>
+
+
+                <!-- Price -->
+                <td>
+
+                  {% if event.price == 0 %}
+
+                    Free
+
+                  {% else %}
+
+                    ₹{{ event.price }}
+
+                  {% endif %}
+
+                </td>
+
+
+                <!-- Seats -->
+                <td>
+                  {{ event.available_seats }} / {{ event.total_seats }}
+                </td>
+
+
+                <!-- Status -->
+                <td>
+
+                  {% if event.status == "published" %}
+
+                    <span class="status-badge status-badge--published">
+                      Published
+                    </span>
+
+                  {% elif event.status == "draft" %}
+
+                    <span class="status-badge status-badge--draft">
+                      Draft
+                    </span>
+
+                  {% elif event.status == "completed" %}
+
+                    <span class="status-badge status-badge--completed">
+                      Completed
+                    </span>
+
+                  {% elif event.status == "cancelled" %}
+
+                    <span class="status-badge status-badge--cancelled">
+                      Cancelled
+                    </span>
+
+                  {% endif %}
+
+                </td>
+
+
+                <!-- Actions -->
+                <td class="actions-cell">
+
+                  <!-- Edit -->
+                  <a href="{% url 'edit_event' event.id %}" class="icon-btn" title="Edit">
+                  ✏️
+                  </a>
+
+                  <!-- View -->
+                  <a
+                    href="{% url 'event_details' event.id %}"
+                    class="icon-btn"
+                    title="View"
+                  >
+                    👁️
+                  </a>
+
+                  <!-- Delete -->
+                  <button
+                    type="button"
+                    class="icon-btn icon-btn--danger"
+                    title="Delete"
+                    data-delete-row
+                    data-delete-url="{% url 'delete_event' event.id %}"
+                  >
+                    🗑️
+                  </button>
+
+                </td>
+
+              </tr>
+
+              {% empty %}
+
+              <tr>
+                <td colspan="7" style="text-align: center;">
+                  You haven't created any events yet.
+                </td>
+              </tr>
+
+              {% endfor %}
+
+            </tbody>
+
+          </table>
+
+
+          <p class="no-results" id="noEventsResult" hidden>
+            No events match your search or filter.
+          </p>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+</div>
+
+
+<!-- Delete Confirmation Modal -->
+<div class="modal-overlay" id="deleteModal" hidden>
+
+  {% csrf_token %}
+
+  <div class="modal-box">
+
+    <h3>Delete this event?</h3>
+
+    <p>
+      This action cannot be undone. Associated bookings will also be deleted.
+    </p>
+
+    <div class="modal-box__actions">
+
+      <button
+        type="button"
+        class="btn btn--outline"
+        id="cancelDelete"
+      >
+        Cancel
+      </button>
+
+      <button
+        type="button"
+        class="btn btn--primary modal-box__danger"
+        id="confirmDelete"
+      >
+        Delete Event
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block js %}
+<script src="{% static 'js/organizer.js' %}"></script>
+{% endblock %}

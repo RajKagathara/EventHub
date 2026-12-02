@@ -1,0 +1,81 @@
+{% extends "base.html" %} {% load static %} {% block title %} Booking Successful
+{% endblock %} {% block css %}
+<link rel="stylesheet" href="{% static 'css/booking.css' %}" />
+{% endblock %} {% block content %}
+
+<!-- ============ BOOKING SUCCESS ============ -->
+<!-- Django: pass `booking` context object (id, event, quantity, total, attendee) to render this page -->
+<section class="booking-success">
+  <div class="container booking-success__inner fade-in">
+    <!-- Success Illustration -->
+    <div class="success-illustration">
+      <svg
+        viewBox="0 0 160 160"
+        xmlns="http://www.w3.org/2000/svg"
+        class="success-illustration__svg"
+      >
+        <circle cx="80" cy="80" r="76" fill="#DCFCE7" />
+        <circle cx="80" cy="80" r="52" fill="#16A34A" />
+        <path
+          d="M58 82 L73 97 L104 62"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+
+    <h1 class="booking-success__title">Booking Confirmed!</h1>
+    <p class="booking-success__desc">
+      Your tickets have been booked successfully. You can find the booking
+      details anytime in My Bookings.
+    </p>
+
+    <div class="booking-id-card">
+      <p class="booking-id-card__label">Booking ID</p>
+      <p class="booking-id-card__value">EVT-{{ booking.id }}</p>
+    </div>
+
+    <!-- Event Summary -->
+    <div class="success-summary-card">
+      <div class="selected-event">
+        {% if booking.event.banner %}
+        <img src="{{ booking.event.banner.url }}" alt="{{ booking.event.title }}" class="selected-event__thumb">
+        {% else %}
+        <div class="selected-event__thumb" style="background: linear-gradient(135deg, #2563eb, #1e40af)"></div>
+        {% endif %}
+        <div class="selected-event__info">
+          <h3>{{ booking.event.title }}</h3>
+          <!-- Django: {{ booking.event.title }} -->
+          <p>📅 {{ booking.event.date }} · {{ booking.event.time }}</p>
+          <p>📍 {{ booking.event.venue }}, {{ booking.event.city }}</p>
+        </div>
+      </div>
+
+      <div class="success-summary-card__divider"></div>
+
+      <div class="summary-row">
+        <span>Tickets Booked</span>
+        <span>{{ booking.number_of_tickets }}</span>
+        <!-- Django: {{ booking.quantity }} -->
+      </div>
+      <div class="summary-row summary-row--total">
+        <span>Total Amount</span>
+        <span>₹{{ booking.total_amount }}</span>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="booking-success__actions">
+      <a href="{% url 'my_bookings' %}" class="btn btn--outline btn--lg">
+      Go to My Bookings
+      </a>
+      <a href="{% url 'home' %}" class="btn btn--outline btn--lg">Back to Home</a>
+    </div>
+  </div>
+</section>
+{% endblock %} {% block js %}
+<script src="{% static 'js/booking.js' %}"></script>
+{% endblock %}

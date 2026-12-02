@@ -1,0 +1,113 @@
+{% extends "base.html" %} {% load static %} 
+{% block title %}Manage Events{% endblock %} {% block css %}
+<link rel="stylesheet" href="{% static 'css/organizer.css' %}" />
+{% endblock %} {% block content %}
+
+<!-- ============ ORGANIZER SHELL (Sidebar + Content) ============ -->
+<div class="organizer-shell">
+  <aside class="organizer-sidebar" id="organizerSidebar">
+    <nav class="organizer-sidebar__nav">
+      <a href="{% url 'organizer-dashboard' %}" class="organizer-sidebar__link">
+        <span class="organizer-sidebar__icon">📊</span> Dashboard
+      </a>
+
+      <a href="{% url 'create_event' %}" class="organizer-sidebar__link">
+        <span class="organizer-sidebar__icon">➕</span> Create Event
+      </a>
+
+      <a href="{% url 'manage-events' %}" class="organizer-sidebar__link">
+        <span class="organizer-sidebar__icon">🗂️</span> Manage Events
+      </a>
+
+      <a
+        href="{% url 'organizer-bookings' %}"
+        class="organizer-sidebar__link active"
+      >
+        <span class="organizer-sidebar__icon">🎟️</span> View Bookings
+      </a>
+
+      <div class="organizer-sidebar__divider"></div>
+
+      <a href="{% url 'home' %}" class="organizer-sidebar__link">
+        <span class="organizer-sidebar__icon">🌐</span> Back to Website
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="organizer-main">
+    <div class="container organizer-container">
+      <div class="page-heading fade-in">
+        <div>
+          <h1>View Bookings</h1>
+          <p>Track all attendee bookings across your events.</p>
+        </div>
+      </div>
+
+      <!-- Search + Filter -->
+      <div class="table-toolbar fade-in">
+        <input
+          type="text"
+          class="table-toolbar__search"
+          id="bookingSearch"
+          placeholder="Search by attendee name or event..."
+        />
+
+        <select class="table-toolbar__select" id="eventFilter">
+          <option value="">All Events</option>
+          {% for e in organizer_events %}
+          <option value="{{ e.title|lower }}">{{ e.title }}</option>
+          {% endfor %}
+        </select>
+
+        <select class="table-toolbar__select" id="paymentFilter">
+          <option value="">All Booking Statuses</option>
+          <option value="confirmed">Confirmed</option>
+        </select>
+      </div>
+
+      <!-- Bookings Table -->
+      <div class="panel-card fade-in">
+        <div class="table-wrapper">
+          <table class="data-table" id="bookingsTable">
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Attendee Name</th>
+                <th>Event</th>
+                <th>Tickets</th>
+                <th>Booking Date</th>
+                <th>Booking Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for b in organizer_bookings %}
+              <tr data-payment="confirmed" data-search="{{ b.full_name|lower }} {{ b.event.title|lower }}">
+                <td>EVT-{{ b.booking_date|date:"Y" }}-{{ b.id }}</td>
+                <td>{{ b.full_name }}</td>
+                <td>{{ b.event.title }}</td>
+                <td>{{ b.number_of_tickets }}</td>
+                <td>{{ b.booking_date|date:"M d, Y" }}</td>
+                <td>
+                  <span class="status-badge status-badge--published">Confirmed</span>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="6" style="text-align: center;">No bookings yet for your events.</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+
+          <p class="no-results" id="noBookingsResult" hidden>
+            No bookings match your search or filter.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+{% endblock %} {% block js %}
+<script src="{% static 'js/organizer.js' %}"></script>
+{% endblock %}

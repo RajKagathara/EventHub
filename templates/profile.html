@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}My Profile - EventHub{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+<link rel="stylesheet" href="{% static 'css/organizer.css' %}">
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'js/auth.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+
+<section class="profile">
+  <div class="container">
+
+    <div class="profile__grid fade-in">
+
+      <!-- Sidebar Summary -->
+      <aside class="profile__sidebar">
+        <div class="profile-card">
+
+          <div class="profile-card__avatar">
+            {{ request.user.first_name|first|default:request.user.username|first|upper }}
+          </div>
+
+          <div class="profile-card__name">
+            {{ request.user.get_full_name|default:request.user.username }}
+          </div>
+
+          <span class="profile-card__role">
+            <span class="status-badge status-badge--published">
+              {{ profile.get_role_display }}
+            </span>
+          </span>
+
+          <ul class="profile-card__meta">
+            <li>📧 {{ request.user.email }}</li>
+            <li>📱 {{ profile.phone|default:"Not added yet" }}</li>
+            <li>📅 Joined {{ request.user.date_joined|date:"d M Y" }}</li>
+          </ul>
+
+          <a href="{% url 'edit_profile' %}" class="btn btn--primary profile-card__edit">
+            Edit Profile
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <div class="profile__main">
+
+        <div class="panel-card">
+          <div class="panel-card__header">
+            <h2>Account Information</h2>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="info-item__label">Full Name</span>
+              <span class="info-item__value">{{ request.user.get_full_name|default:"—" }}</span>
+            </div>
+
+            <div class="info-item">
+              <span class="info-item__label">Email Address</span>
+              <span class="info-item__value">{{ request.user.email }}</span>
+            </div>
+
+            <div class="info-item">
+              <span class="info-item__label">Phone Number</span>
+              <span class="info-item__value">{{ profile.phone|default:"Not added yet" }}</span>
+            </div>
+
+            <div class="info-item">
+              <span class="info-item__label">Account Type</span>
+              <span class="info-item__value">{{ profile.get_role_display }}</span>
+            </div>
+
+            <div class="info-item">
+              <span class="info-item__label">Member Since</span>
+              <span class="info-item__value">{{ request.user.date_joined|date:"d M Y" }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-card__header">
+            <h2>Quick Links</h2>
+          </div>
+
+          <div class="profile-quick-links">
+
+            {% if profile.role == "organizer" %}
+            <a href="{% url 'organizer-dashboard' %}" class="quick-action-card">
+              <span class="quick-action-card__icon">📊</span>
+              <span>Organizer Dashboard</span>
+            </a>
+
+            <a href="{% url 'manage-events' %}" class="quick-action-card">
+              <span class="quick-action-card__icon">🗂️</span>
+              <span>Manage Events</span>
+            </a>
+            {% else %}
+            <a href="{% url 'my_bookings' %}" class="quick-action-card">
+              <span class="quick-action-card__icon">🎟️</span>
+              <span>My Bookings</span>
+            </a>
+
+            <a href="{% url 'events' %}" class="quick-action-card">
+              <span class="quick-action-card__icon">🔎</span>
+              <span>Browse Events</span>
+            </a>
+            {% endif %}
+
+            <a href="{% url 'edit_profile' %}" class="quick-action-card">
+              <span class="quick-action-card__icon">✏️</span>
+              <span>Edit Profile</span>
+            </a>
+
+            <a href="{% url 'logout' %}" class="quick-action-card quick-action-card--danger">
+              <span class="quick-action-card__icon">🚪</span>
+              <span>Logout</span>
+            </a>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

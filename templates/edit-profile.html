@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Edit Profile - EventHub{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+<link rel="stylesheet" href="{% static 'css/organizer.css' %}">
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'js/auth.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+
+<section class="profile">
+  <div class="container">
+
+    <div class="edit-profile__breadcrumb fade-in">
+      <a href="{% url 'profile' %}">My Profile</a>
+      <span>/</span>
+      <span>Edit Profile</span>
+    </div>
+
+    <div class="edit-profile__wrap fade-in">
+
+      <!-- Left: Avatar Summary -->
+      <div class="profile-card edit-profile__summary">
+        <div class="profile-card__avatar">
+          {{ request.user.first_name|first|default:request.user.username|first|upper }}
+        </div>
+
+        <div class="profile-card__name">
+          {{ request.user.get_full_name|default:request.user.username }}
+        </div>
+
+        <span class="profile-card__role">
+          <span class="status-badge status-badge--published">
+            {{ profile.get_role_display }}
+          </span>
+        </span>
+
+        <p class="edit-profile__hint">
+          Your name and phone number are visible to organizers when you book an event.
+        </p>
+      </div>
+
+      <!-- Right: Edit Form -->
+      <div class="panel-card edit-profile__form-card">
+
+        <div class="panel-card__header">
+          <h2>Personal Information</h2>
+        </div>
+
+        <form method="POST" class="auth__form edit-profile__form">
+          {% csrf_token %}
+
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="full_name"
+                   value="{{ request.user.get_full_name }}"
+                   placeholder="Enter your full name" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone"
+                     value="{{ profile.phone }}"
+                     placeholder="Enter your phone number">
+            </div>
+
+            <div class="form-group">
+              <label for="emailField">Email Address</label>
+              <input type="email" id="emailField"
+                     value="{{ request.user.email }}" disabled>
+              <span class="edit-profile__field-note">Email can't be changed</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="roleField">Account Type</label>
+            <input type="text" id="roleField"
+                   value="{{ profile.get_role_display }}" disabled>
+            <span class="edit-profile__field-note">Contact support to change your account type</span>
+          </div>
+
+          <div class="edit-profile__actions">
+            <button type="submit" class="btn btn--primary btn--lg">Save Changes</button>
+            <a href="{% url 'profile' %}" class="btn btn--outline btn--lg">Cancel</a>
+          </div>
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}
