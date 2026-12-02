@@ -1,0 +1,115 @@
+<header class="navbar" id="navbar">
+  <div class="container navbar__inner">
+    <a href="{% url 'home' %}" class="navbar__logo"> Event<span>Hub</span> </a>
+
+    <nav class="navbar__nav" id="navMenu">
+      <ul class="navbar__links">
+        <li>
+          <a href="{% url 'home' %}" class="nav-link"> Home </a>
+        </li>
+
+        <li>
+          <a href="{% url 'events' %}" class="nav-link"> Events </a>
+        </li>
+
+        <li>
+          <a href="{% url 'home' %}#about" class="nav-link"> About </a>
+        </li>
+
+        <li>
+          <a href="{% url 'home' %}#contact" class="nav-link"> Contact </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="navbar__actions">
+      {% if user.is_authenticated %}
+
+      <div class="user-menu" id="userMenu">
+        <button type="button" class="user-menu__trigger" id="userMenuTrigger" aria-haspopup="true" aria-expanded="false">
+          <span class="user-menu__avatar">{{ user.first_name|first|default:user.username|first|upper }}</span>
+          <span class="user-menu__name">{{ user.first_name|default:user.username }}</span>
+          <svg class="user-menu__chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="user-menu__dropdown" id="userMenuDropdown">
+
+          <div class="user-menu__header">
+            <div class="user-menu__header-name">{{ user.get_full_name|default:user.username }}</div>
+            <div class="user-menu__header-role">{{ user.profile.get_role_display|default:"Attendee" }}</div>
+          </div>
+
+          <a href="{% url 'edit_profile' %}" class="user-menu__link">
+            <span class="user-menu__link-icon">✏️</span> Edit Profile
+          </a>
+
+          {% if user.profile.role == "organizer" %}
+          <a href="{% url 'organizer-dashboard' %}" class="user-menu__link">
+            <span class="user-menu__link-icon">📊</span> Organizer Dashboard
+          </a>
+
+          <a href="{% url 'my_bookings' %}" class="user-menu__link">
+            <span class="user-menu__link-icon">🎟️</span> My Bookings
+          </a>
+          {% else %}
+          <a href="{% url 'my_bookings' %}" class="user-menu__link">
+            <span class="user-menu__link-icon">🎟️</span> My Bookings
+          </a>
+          {% endif %}
+
+          <div class="user-menu__divider"></div>
+
+          <a href="{% url 'logout' %}" class="user-menu__link user-menu__link--danger">
+            <span class="user-menu__link-icon">🚪</span> Logout
+          </a>
+
+        </div>
+      </div>
+
+      {% else %}
+
+      <a href="{% url 'login' %}" class="btn btn--outline"> Login </a>
+
+      <a href="{% url 'register' %}" class="btn btn--primary"> Register </a>
+
+      {% endif %}
+    </div>
+
+    <button class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var userMenu = document.getElementById('userMenu');
+    if (!userMenu) return;
+
+    var trigger = document.getElementById('userMenuTrigger');
+
+    trigger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var isOpen = userMenu.classList.toggle('open');
+      trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!userMenu.contains(e.target)) {
+        userMenu.classList.remove('open');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        userMenu.classList.remove('open');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+</script>
